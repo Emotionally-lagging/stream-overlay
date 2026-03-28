@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    overflow: hidden;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .container {
+    position: relative;
+    text-align: center;
+    padding: 20px 40px;
+  }
+
+  /* Pill badge */
+  .badge {
+    display: inline-block;
+    background: #ff0055;
+    color: #fff;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    animation: badgePulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.96); }
+  }
+
+  /* Main text wrapper */
+  .title-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .title {
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.9;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 2;
+    animation: titleShake 0.1s linear infinite;
+    text-shadow:
+      0 0 10px #ff0055,
+      0 0 30px #ff0055,
+      0 0 60px #ff003388;
+  }
+
+  /* Gentle idle shake */
+  @keyframes titleShake {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(1px, -1px); }
+    50%  { transform: translate(0, 0); }
+    75%  { transform: translate(-1px, 1px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* Glitch layers */
+  .title::before,
+  .title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .title::before {
+    color: #00f7ff;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    animation: glitchTop 2.5s steps(1) infinite;
+    text-shadow: none;
+    opacity: 0.85;
+  }
+
+  .title::after {
+    color: #ff0055;
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    animation: glitchBottom 3s steps(1) infinite;
+    text-shadow: none;
+    opacity: 0.85;
+  }
+
+  @keyframes glitchTop {
+    0%,  82%, 100% { transform: translate(0, 0);      opacity: 0; }
+    83%             { transform: translate(-4px, -2px); opacity: 1; }
+    85%             { transform: translate(4px, 0);     opacity: 1; }
+    87%             { transform: translate(0, 0);        opacity: 0; }
+    90%             { transform: translate(-6px, -1px); opacity: 1; }
+    92%             { transform: translate(0, 0);        opacity: 0; }
+  }
+
+  @keyframes glitchBottom {
+    0%,  60%, 100% { transform: translate(0, 0);     opacity: 0; }
+    61%             { transform: translate(5px, 2px);  opacity: 1; }
+    63%             { transform: translate(-3px, 0);   opacity: 1; }
+    65%             { transform: translate(0, 0);       opacity: 0; }
+    70%             { transform: translate(4px, 1px);  opacity: 1; }
+    72%             { transform: translate(0, 0);       opacity: 0; }
+  }
+
+  /* Sub-line */
+  .sub {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #ffee00;
+    margin-top: 6px;
+    animation: subFlicker 3s ease-in-out infinite;
+    text-shadow: 0 0 12px #ffee0099;
+  }
+
+  @keyframes subFlicker {
+    0%, 95%, 100% { opacity: 1; }
+    96%            { opacity: 0.2; }
+    97%            { opacity: 1; }
+    98%            { opacity: 0.4; }
+    99%            { opacity: 1; }
+  }
+
+  /* Scanlines overlay */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.08) 3px,
+      rgba(0,0,0,0.08) 4px
+    );
+    z-index: 10;
+  }
+
+  /* Corner decorations */
+  .corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: #ff0055;
+    border-style: solid;
+    opacity: 0.7;
+  }
+  .corner-tl { top: 0; left: 0;  border-width: 2px 0 0 2px; }
+  .corner-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 0; left: 0;  border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+  /* Red bar accent */
+  .bar {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ff0055, #ff6b00, transparent);
+    margin-top: 10px;
+    animation: barPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes barPulse {
+    0%, 100% { opacity: 1; transform: scaleX(1); }
+    50%       { opacity: 0.5; transform: scaleX(0.7); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="scanlines"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="badge">⚠ alert ⚠</div>
+
+  <div class="title-wrap">
+    <div class="title" data-text="Stop Doom Scrolling!">Stop Doom Scrolling!</div>
+  </div>
+
+  <div class="sub">you found something better</div>
+  <div class="bar"></div>
+</div>
+</body>
+</html>
